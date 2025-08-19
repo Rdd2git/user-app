@@ -1,0 +1,19 @@
+<div class="container">
+	<h1>Список пользователей</h1>
+	<input type="text" [(ngModel)]="searchTerm" placeholder="Поиск по имени..." class="search-input" />
+	<select [(ngModel)]="activityFilter" class="filter-select">
+		<option value="all">Все</option>
+		<option value="active">Активные</option>
+		<option value="inactive">Неактивные</option>
+	</select>
+	<ul class="user-list">
+		@for (user of filteredUsers; track user.id) {<li (click)="onUserClick(user)" class="user-item">
+			<span [class.inactive]="!user.active">{{ user.name }}</span>
+		</li>}
+	</ul>
+	@if (selectedEmail?.length) {
+	<div class="email-block">
+		<strong>Email выбранного пользователя:</strong> {{ selectedEmail }}
+	</div>
+	}
+</div>
